@@ -46,7 +46,9 @@ For visitors, the website:
 For authorized administrators, the protected admin area supports permission-
 aware access to inquiries, fleet records, public site assets and content, chat
 sessions, and account/role workflows. Some sensitive changes require owner
-approval. The admin experience and its authenticated workflows still need
+approval. When an account has multiple titles, it receives the combined
+permissions of those titles: a permission is available if any assigned title
+grants it. The admin experience and its authenticated workflows still need
 non-production end-to-end verification.
 
 The public chat widget is part of the website. It sends requests through the

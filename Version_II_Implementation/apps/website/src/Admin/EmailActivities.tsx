@@ -392,7 +392,7 @@ export default function EmailActivities({ request }: { request: RequestAdmin }) 
             <label className="admin-analytics-filter">
               Email type
               <select value={emailType} onChange={(event) => setEmailType(event.target.value)}>
-                <option value="all">All email types</option>
+                <option value="all">All Types</option>
                 {Object.entries(EMAIL_TYPE_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>{label}</option>
                 ))}

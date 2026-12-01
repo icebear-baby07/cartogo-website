@@ -1,2 +1,4 @@
 1. Implement Captcha for guest and admin sign in, and booking request (right before reservation recap)
-2. 
+2. Complete system validation
+3. Work with hosting and buying domain 
+4. Implement Cloudflare for bot/spam protection
