@@ -40,13 +40,26 @@ path):
 If you prefer to start each component manually, first sign in from the project
 directory:
 
+For a named AWS profile, select it in this terminal first:
+
+```powershell
+$env:AWS_PROFILE = "receiving-account-profile"
+```
+
+Omit that assignment to use the default profile. Then sign in:
+
 ```powershell
 aws login
 ```
 
 Follow the AWS CLI prompts. It may open a browser automatically; if it
 provides a URL or device code, open the URL and complete the sign-in there.
-Wait for the CLI to confirm success before starting either service:
+For an account handover or named profile, set `AWS_PROFILE` in this same
+terminal before signing in, then verify the identity with
+`aws sts get-caller-identity --query "{Account:Account,Arn:Arn}" --output table`.
+Confirm it is the intended account before starting services. Never copy
+credentials or cached login files from the outgoing account. Wait for the CLI
+to confirm sign-in before starting either service:
 
 ```powershell
 npm.cmd run dev
@@ -55,14 +68,23 @@ npm.cmd run dev
 Then, in a second terminal, start the chatbot:
 
 ```powershell
+$env:AWS_PROFILE = "receiving-account-profile"
+aws sts get-caller-identity --query "{Account:Account,Arn:Arn}" --output table
 npm.cmd run dev:chatbot
 ```
+
+Replace the profile name with the configured profile. For the default profile,
+omit the `AWS_PROFILE` assignment. Verify the account in the terminal that
+starts the chatbot as well; environment variables set in the first terminal
+are not automatically copied into a separately opened one.
 
 The chatbot uses Amazon Bedrock for generative responses. Without AWS
 credentials, requests that need Bedrock return HTTP 503. If credentials are
 available but the account lacks access to the configured model or region, the
 Bedrock request can fail with HTTP 502. A successful `aws login` session is
 cached locally; AWS does not need to print or expose reusable credentials.
+For account handover steps and Bedrock verification, see
+[`apps/chatbot/OPERATIONAL_TUTORIAL.md`](apps/chatbot/OPERATIONAL_TUTORIAL.md#aws-account-handover).
 
 The chatbot is at <http://127.0.0.1:8003/>. It binds to all network interfaces
 and does not require user authentication; run it only on a trusted network.
